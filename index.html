@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Madras Kneads — Baked With Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream:   #F9F4E8;
+  --cocoa:   #4E342E;
+  --gold:    #D4AF37;
+  --peach:   #FFDAB9;
+  --pink:    #FFF0F5;
+  --cocoa-light: #7B5044;
+  --cocoa-xlight: #A0776D;
+  --gold-dark: #B8952E;
+  --shadow:  rgba(78,52,46,0.10);
+  --shadow-md: rgba(78,52,46,0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--cream);
+  color: var(--cocoa);
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--peach); border-radius: 3px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 4rem;
+  background: rgba(249,244,232,0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212,175,55,.2);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 28px var(--shadow-md); }
+
+.nav-brand {
+  display: flex; align-items: center; gap: .9rem; text-decoration: none;
+}
+.nav-brand-logo {
+  width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--gold); flex-shrink: 0;
+}
+.nav-brand-text { line-height: 1.1; }
+.nav-brand-script {
+  display: block; font-family: 'Great Vibes', cursive;
+  font-size: 1.5rem; color: var(--cocoa); line-height: 1;
+}
+.nav-brand-sub {
+  font-size: .62rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--cocoa-xlight);
+}
+
+.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+.nav-links a {
+  font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--cocoa);
+  text-decoration: none; position: relative; padding-bottom: 3px;
+  transition: color .2s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 100%;
+  height: 1.5px; background: var(--gold);
+  transition: right .3s ease;
+}
+.nav-links a:hover { color: var(--gold-dark); }
+.nav-links a:hover::after { right: 0; }
+
+.nav-call {
+  background: var(--cocoa); color: var(--cream) !important;
+  padding: .5rem 1.3rem; border-radius: 2rem;
+  font-size: .75rem !important; letter-spacing: .08em !important;
+  transition: background .2s !important;
+}
+.nav-call:hover { background: var(--gold-dark) !important; color: var(--cream) !important; }
+.nav-call::after { display: none !important; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: .25rem; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--cocoa); border-radius: 2px; transition: .3s; }
+
+.mobile-nav {
+  display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 199;
+  background: rgba(249,244,232,.97); backdrop-filter: blur(14px);
+  flex-direction: column; padding: 1.25rem 2rem 1.5rem;
+  border-bottom: 1px solid rgba(212,175,55,.2);
+  gap: .15rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-size: .9rem; font-weight: 600; color: var(--cocoa);
+  text-decoration: none; padding: .65rem 0;
+  border-bottom: 1px solid rgba(78,52,46,.08);
+  letter-spacing: .04em;
+}
+.mobile-nav a:last-child { border-bottom: none; color: var(--gold-dark); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding: 7rem 4rem 4rem;
+  gap: 4rem; align-items: center;
+  background: var(--cream);
+  position: relative; overflow: hidden;
+}
+
+.hero-bg-circle {
+  position: absolute; border-radius: 50%;
+  pointer-events: none;
+}
+.hero-bg-circle.c1 {
+  width: 600px; height: 600px;
+  top: -150px; right: -150px;
+  background: radial-gradient(circle, rgba(255,218,185,.35) 0%, transparent 70%);
+}
+.hero-bg-circle.c2 {
+  width: 400px; height: 400px;
+  bottom: -120px; left: -100px;
+  background: radial-gradient(circle, rgba(212,175,55,.12) 0%, transparent 70%);
+}
+.hero-bg-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(78,52,46,.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--pink); border: 1px solid rgba(212,175,55,.3);
+  padding: .35rem 1rem; border-radius: 2rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--cocoa);
+  margin-bottom: 1.5rem;
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+
+.hero-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  color: var(--gold-dark); line-height: 1;
+  margin-bottom: .25rem;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 900; line-height: 1.08; color: var(--cocoa);
+  margin-bottom: 1.5rem;
+}
+.hero-title span { font-style: italic; color: var(--cocoa-light); }
+
+.hero-desc {
+  font-size: .97rem; line-height: 1.8; color: var(--cocoa-xlight);
+  max-width: 420px; margin-bottom: 2rem; font-weight: 400;
+}
+
+.hero-meta {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin-bottom: 2.5rem; flex-wrap: wrap;
+}
+.hero-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+.hero-rating-label { font-size: .82rem; font-weight: 600; color: var(--cocoa); }
+.hero-rating-sub { font-size: .72rem; color: var(--cocoa-xlight); }
+.hero-divider { width: 1px; height: 28px; background: rgba(78,52,46,.15); }
+.hero-hours { font-size: .78rem; font-weight: 600; color: var(--cocoa-light); }
+.hero-hours span { display: block; font-size: .68rem; font-weight: 400; color: var(--cocoa-xlight); }
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .78rem 1.8rem; border-radius: 3rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all .25s;
+}
+.btn-cocoa { background: var(--cocoa); color: var(--cream); }
+.btn-cocoa:hover { background: var(--cocoa-light); transform: translateY(-2px); box-shadow: 0 10px 28px var(--shadow-md); }
+.btn-outline-cocoa { background: transparent; color: var(--cocoa); border: 2px solid var(--cocoa); }
+.btn-outline-cocoa:hover { background: var(--cocoa); color: var(--cream); transform: translateY(-2px); }
+.btn-gold { background: var(--gold); color: var(--cocoa); }
+.btn-gold:hover { background: var(--gold-dark); color: white; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212,175,55,.3); }
+.btn-outline-gold { background: transparent; color: var(--gold-dark); border: 2px solid var(--gold); }
+.btn-outline-gold:hover { background: var(--gold); color: var(--cocoa); }
+.btn-peach { background: var(--peach); color: var(--cocoa); }
+.btn-peach:hover { background: #f5c49a; transform: translateY(-2px); }
+.btn-white { background: white; color: var(--cocoa); }
+.btn-white:hover { background: var(--cream); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+.btn-ghost-white { background: transparent; color: white; border: 2px solid rgba(255,255,255,.6); }
+.btn-ghost-white:hover { background: rgba(255,255,255,.15); border-color: white; }
+
+/* ─── HERO IMAGE SIDE ─── */
+.hero-visual { position: relative; z-index: 1; }
+
+.hero-img-stack {
+  position: relative; max-width: 500px; margin: 0 auto;
+}
+.hero-img-main {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 2.5rem 2.5rem 8rem 2.5rem;
+  box-shadow: 0 32px 64px var(--shadow-md);
+}
+.hero-img-accent {
+  position: absolute; bottom: 3rem; left: -2.5rem;
+  width: 42%; aspect-ratio: 1; object-fit: cover;
+  border-radius: 1.5rem; border: 4px solid var(--cream);
+  box-shadow: 0 12px 32px var(--shadow-md);
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.hero-pill {
+  position: absolute; border-radius: 1rem;
+  padding: .75rem 1.1rem;
+  display: flex; align-items: center; gap: .65rem;
+  animation: gentleFloat 3.5s ease-in-out infinite;
+  backdrop-filter: blur(10px);
+}
+.hero-pill-1 {
+  top: 2rem; right: -1.5rem;
+  background: white;
+  box-shadow: 0 8px 28px var(--shadow-md);
+  animation-delay: .5s;
+}
+.hero-pill-2 {
+  bottom: 1.5rem; right: 1.5rem;
+  background: var(--cocoa);
+  box-shadow: 0 8px 28px var(--shadow-md);
+  animation-delay: 1s;
+}
+.pill-icon { font-size: 1.6rem; }
+.pill-label { font-size: .65rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--cocoa-xlight); }
+.pill-val { font-size: .95rem; font-weight: 800; color: var(--cocoa); font-family: 'Playfair Display', serif; }
+.pill-label-w { color: rgba(249,244,232,.6); font-size: .65rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.pill-val-w { font-size: .95rem; font-weight: 800; color: var(--peach); font-family: 'Playfair Display', serif; }
+
+@keyframes gentleFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ─── SECTION COMMONS ─── */
+.section-center { text-align: center; }
+.eyebrow {
+  display: inline-block; font-size: .7rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dark);
+  margin-bottom: .6rem;
+}
+.sec-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem; color: var(--gold-dark); line-height: 1; margin-bottom: .1rem;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+  font-weight: 800; color: var(--cocoa); line-height: 1.2; margin-bottom: .9rem;
+}
+.sec-sub {
+  font-size: .9rem; color: var(--cocoa-xlight); line-height: 1.8;
+  max-width: 500px;
+}
+.sec-sub.center { margin: 0 auto; }
+
+.divider-ornament {
+  display: flex; align-items: center; gap: .75rem;
+  margin: .75rem 0; color: var(--gold);
+}
+.divider-ornament::before, .divider-ornament::after {
+  content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.divider-ornament span { font-size: .9rem; }
+
+/* ─── FADE IN ─── */
+.fi { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.fi.in { opacity: 1; transform: translateY(0); }
+.fi-d1 { transition-delay: .1s; }
+.fi-d2 { transition-delay: .2s; }
+.fi-d3 { transition-delay: .3s; }
+
+/* ─── STRIP ANNOUNCEMENT ─── */
+.strip {
+  background: var(--cocoa); color: var(--peach);
+  padding: .55rem 2rem; text-align: center;
+  font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  position: relative; overflow: hidden;
+}
+.strip span { opacity: .6; margin: 0 2rem; }
+
+/* ─── ABOUT ─── */
+#about {
+  padding: 6rem 4rem;
+  background: var(--pink);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+
+.about-gallery {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  position: relative;
+}
+.about-gallery img {
+  width: 100%; object-fit: cover; border-radius: 1.25rem;
+  box-shadow: 0 8px 24px var(--shadow);
+  transition: transform .35s ease;
+}
+.about-gallery img:hover { transform: scale(1.03); }
+.about-gallery img:nth-child(1) { aspect-ratio: 3/4; margin-top: 2rem; }
+.about-gallery img:nth-child(2) { aspect-ratio: 3/4; }
+.about-gallery-badge {
+  position: absolute; bottom: -1.5rem; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--cocoa);
+  padding: .6rem 1.5rem; border-radius: 2rem;
+  font-size: .75rem; font-weight: 800; letter-spacing: .06em;
+  white-space: nowrap; box-shadow: 0 8px 20px rgba(212,175,55,.35);
+}
+
+.about-text { }
+.about-blockquote {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem; color: var(--gold-dark);
+  line-height: 1.4; margin: 1.25rem 0;
+  border-left: 3px solid var(--peach);
+  padding-left: 1.1rem;
+}
+.about-body { font-size: .9rem; line-height: 1.85; color: var(--cocoa-light); margin-bottom: 2rem; }
+
+.stats-row { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.stat { text-align: left; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900; color: var(--cocoa);
+}
+.stat-label { font-size: .72rem; font-weight: 600; color: var(--cocoa-xlight); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ─── MENU ─── */
+#menu {
+  padding: 6rem 4rem;
+  background: var(--cocoa);
+}
+#menu .sec-title { color: var(--cream); }
+#menu .sec-sub { color: rgba(249,244,232,.6); }
+#menu .eyebrow { color: var(--gold); }
+#menu .sec-script { color: var(--gold); }
+#menu .divider-ornament { color: var(--gold); }
+#menu .divider-ornament::before, #menu .divider-ornament::after {
+  background: linear-gradient(to right, transparent, rgba(212,175,55,.5), transparent);
+}
+
+.menu-header { text-align: center; margin-bottom: 2.5rem; }
+
+.menu-filter-bar {
+  display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.mf-btn {
+  padding: .45rem 1.25rem; border-radius: 2rem;
+  border: 1.5px solid rgba(249,244,232,.2);
+  background: transparent; color: rgba(249,244,232,.55);
+  font-family: 'Montserrat', sans-serif;
+  font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; transition: all .2s;
+}
+.mf-btn:hover, .mf-btn.active {
+  background: var(--gold); border-color: var(--gold);
+  color: var(--cocoa);
+}
+
+/* MENU CATEGORY SECTION */
+.menu-category { margin-bottom: 3.5rem; }
+.menu-cat-header {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem;
+}
+.menu-cat-icon { font-size: 1.5rem; }
+.menu-cat-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--peach);
+  font-style: italic;
+}
+.menu-cat-line { flex: 1; height: 1px; background: rgba(249,244,232,.1); }
+
+.menu-items-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem;
+}
+
+.menu-item {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(249,244,232,.08);
+  border-radius: 1rem; padding: 1.1rem 1.3rem;
+  display: flex; align-items: center; gap: 1rem;
+  transition: all .25s; position: relative; overflow: hidden;
+}
+.menu-item::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(212,175,55,.07) 0%, transparent 100%);
+  opacity: 0; transition: opacity .25s;
+}
+.menu-item:hover { border-color: rgba(212,175,55,.3); transform: translateY(-2px); }
+.menu-item:hover::before { opacity: 1; }
+
+.item-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.dot-v { background: #5cb85c; }
+.dot-nv { background: #d9534f; }
+.dot-sw { background: var(--gold); }
+.dot-bev { background: #5bc0de; }
+
+.item-info { flex: 1; min-width: 0; }
+.item-name {
+  font-size: .88rem; font-weight: 600; color: var(--cream);
+  margin-bottom: .18rem; line-height: 1.3;
+}
+.item-note { font-size: .7rem; color: rgba(249,244,232,.4); font-style: italic; }
+.item-seasonal {
+  display: inline-block; background: rgba(212,175,55,.2); color: var(--gold);
+  padding: .1rem .45rem; border-radius: .3rem; font-size: .62rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; margin-left: .4rem;
+}
+.item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700; color: var(--gold);
+  white-space: nowrap; flex-shrink: 0;
+}
+
+/* ─── ORDER ONLINE ─── */
+#order { padding: 5.5rem 4rem; background: var(--peach); text-align: center; }
+#order .sec-sub { color: var(--cocoa-light); }
+
+.platforms-wrap {
+  display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 3rem;
+}
+.platform-tile {
+  background: white; border-radius: 1.5rem;
+  padding: 2rem 2.5rem; min-width: 165px;
+  text-decoration: none; color: var(--cocoa);
+  box-shadow: 0 6px 28px rgba(78,52,46,.1);
+  transition: all .25s;
+  display: flex; flex-direction: column; align-items: center; gap: .75rem;
+  border: 2px solid transparent;
+}
+.platform-tile:hover {
+  transform: translateY(-7px); border-color: var(--gold);
+  box-shadow: 0 18px 48px rgba(78,52,46,.15);
+}
+.platform-tile .p-icon { font-size: 2.4rem; }
+.platform-tile .p-name { font-weight: 700; font-size: 1rem; letter-spacing: .02em; }
+.platform-tile .p-tag { font-size: .72rem; color: var(--cocoa-xlight); font-weight: 500; }
+
+/* ─── REVIEWS ─── */
+#reviews { padding: 5.5rem 0 4rem; background: var(--cream); overflow: hidden; }
+.reviews-inner { padding: 0 4rem; text-align: center; margin-bottom: 3rem; }
+
+.marquee-outer { position: relative; }
+.marquee-fade-l, .marquee-fade-r {
+  position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none;
+}
+.marquee-fade-l { left: 0; background: linear-gradient(to right, var(--cream), transparent); }
+.marquee-fade-r { right: 0; background: linear-gradient(to left, var(--cream), transparent); }
+
+.marquee-track {
+  display: flex; gap: 1.25rem; width: max-content;
+  animation: scrollLeft 32s linear infinite;
+  padding: 0.5rem 0;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.r-card {
+  background: white; border-radius: 1.5rem; padding: 1.6rem 1.8rem;
+  width: 310px; flex-shrink: 0;
+  box-shadow: 0 4px 20px var(--shadow);
+  border: 1px solid rgba(78,52,46,.06);
+  transition: box-shadow .3s;
+}
+.r-card:hover { box-shadow: 0 10px 32px var(--shadow-md); }
+.r-stars { color: var(--gold); font-size: .85rem; letter-spacing: 3px; margin-bottom: .7rem; }
+.r-text {
+  font-size: .85rem; line-height: 1.7; color: var(--cocoa-light);
+  font-style: italic; margin-bottom: 1.1rem;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.r-author { display: flex; align-items: center; gap: .75rem; }
+.r-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--peach); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: var(--cocoa); font-size: .9rem; flex-shrink: 0;
+}
+.r-name { font-size: .82rem; font-weight: 700; color: var(--cocoa); }
+.r-src { font-size: .68rem; color: var(--cocoa-xlight); }
+
+/* ─── GALLERY ─── */
+#gallery { padding: 6rem 4rem; background: var(--pink); }
+.gallery-toprow {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
+}
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 1rem;
+}
+.g-tile {
+  border-radius: 1.25rem; overflow: hidden; position: relative; cursor: pointer;
+}
+.g-tile img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .45s ease;
+}
+.g-tile:hover img { transform: scale(1.07); }
+.g-tile:first-child { grid-row: span 2; }
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(78,52,46,.55) 0%, transparent 55%);
+  opacity: 0; transition: opacity .35s;
+  display: flex; align-items: flex-end; padding: 1.1rem;
+}
+.g-tile:hover .g-overlay { opacity: 1; }
+.g-label {
+  font-size: .8rem; font-weight: 700; color: white; letter-spacing: .04em;
+}
+
+/* ─── FIND US ─── */
+#find-us {
+  padding: 6rem 4rem;
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: center;
+  background: var(--cocoa);
+}
+#find-us .sec-title { color: var(--cream); }
+#find-us .eyebrow { color: var(--gold); }
+#find-us .sec-script { color: var(--gold); }
+
+.contact-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+.c-row { display: flex; align-items: flex-start; gap: 1.1rem; }
+.c-icon-box {
+  width: 46px; height: 46px; border-radius: .85rem; flex-shrink: 0;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.c-label { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .2rem; }
+.c-val { font-size: .9rem; color: rgba(249,244,232,.8); line-height: 1.55; }
+.c-val a { color: var(--peach); text-decoration: none; }
+.c-val a:hover { text-decoration: underline; }
+
+.hours-table { margin-top: .5rem; }
+.h-row {
+  display: flex; justify-content: space-between;
+  padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.06);
+  font-size: .83rem;
+}
+.h-day { color: rgba(249,244,232,.55); }
+.h-time { color: var(--gold); font-weight: 600; }
+
+.find-actions { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+
+.map-box {
+  border-radius: 1.75rem; overflow: hidden;
+  box-shadow: 0 20px 56px rgba(0,0,0,.35); height: 400px;
+}
+.map-box iframe { width: 100%; height: 100%; border: none; display: block; }
+
+/* ─── FINAL CTA ─── */
+#cta {
+  padding: 6rem 4rem; text-align: center;
+  background: linear-gradient(135deg, #6D3F32 0%, #4E342E 50%, #3B2319 100%);
+  position: relative; overflow: hidden;
+}
+#cta::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(212,175,55,.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+#cta .sec-script { color: var(--gold); }
+#cta .sec-title { color: var(--cream); }
+#cta .sec-sub { color: rgba(249,244,232,.65); }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #2a1810;
+  padding: 4rem 4rem 2rem;
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3rem;
+}
+.f-brand-logo {
+  display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem;
+}
+.f-brand-logo img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.f-brand-script { font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: var(--cream); }
+.f-tagline { font-size: .82rem; color: rgba(249,244,232,.45); line-height: 1.75; margin-bottom: 1.5rem; max-width: 220px; }
+.f-socials { display: flex; gap: .6rem; }
+.f-social {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(249,244,232,.5); text-decoration: none; font-size: .95rem;
+  transition: all .2s;
+}
+.f-social:hover { background: var(--gold); color: var(--cocoa); border-color: var(--gold); }
+
+.f-col h5 {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.1rem;
+}
+.f-links { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.f-links a { font-size: .83rem; color: rgba(249,244,232,.5); text-decoration: none; transition: color .2s; }
+.f-links a:hover { color: var(--peach); }
+
+.footer-base {
+  background: #1e1008; padding: 1.25rem 4rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+  font-size: .72rem; color: rgba(249,244,232,.3);
+}
+.footer-base a { color: rgba(212,175,55,.6); text-decoration: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  nav { padding: .9rem 2rem; }
+  #hero, #about, #find-us { padding: 5rem 2rem; gap: 3rem; }
+  #menu, #gallery, #order, #reviews .reviews-inner, #cta { padding: 4.5rem 2rem; }
+  footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem 2rem; }
+  .footer-base { padding: 1rem 2rem; }
+  .gallery-mosaic { grid-template-rows: 200px 200px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  #hero { grid-template-columns: 1fr; padding: 5.5rem 1.5rem 3rem; }
+  .hero-content { text-align: center; }
+  .hero-desc { margin: 0 auto 2rem; }
+  .hero-meta { justify-content: center; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { order: -1; }
+  .hero-img-accent { left: -1rem; }
+
+  #about { grid-template-columns: 1fr; padding: 3.5rem 1.5rem; gap: 3rem; }
+  .about-gallery { max-width: 380px; margin: 0 auto 2rem; }
+
+  #menu, #order, #gallery, #cta { padding: 4rem 1.5rem; }
+  #reviews .reviews-inner { padding: 0 1.5rem; }
+  .menu-items-grid { grid-template-columns: 1fr; }
+
+  #find-us { grid-template-columns: 1fr; padding: 3.5rem 1.5rem; }
+  .map-box { height: 280px; }
+
+  .gallery-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 140px);
+  }
+  .g-tile:first-child { grid-row: span 2; grid-column: span 2; }
+
+  footer { grid-template-columns: 1fr 1fr; padding: 2.5rem 1.5rem 1.5rem; }
+  .footer-base { padding: 1rem 1.5rem; flex-direction: column; text-align: center; }
+
+  nav { padding: .85rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- STRIP -->
+<div class="strip">
+  Open 7 days a week
+  <span>✦</span>
+  11 AM – 11 PM
+  <span>✦</span>
+  Nungambakkam, Chennai
+  <span>✦</span>
+  +91 63837 67186
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-brand">
+    <img class="nav-brand-logo"
+      src="https://lh3.googleusercontent.com/X5NOa32Htb_yVjBg-gfFM1N-s9ic7pUnrBAd0Fn_XVCc7qoSlcPqrM4OFsr7CfCdpDq3q1IuU7vS-Ma2IJ2uetk0akg=w256-rw"
+      alt="The Madras Kneads Logo"
+      onerror="this.src='https://placehold.co/46x46/4E342E/F9F4E8?text=MK'"/>
+    <div class="nav-brand-text">
+      <span class="nav-brand-script">The Madras Kneads</span>
+      <span class="nav-brand-sub">Baked With Love</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#find-us">Find Us</a></li>
+    <li><a href="tel:+916383767186" class="nav-call">📞 Call Us</a></li>
+  </ul>
+  <button class="hamburger" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#menu" onclick="closeMob()">Menu</a>
+  <a href="#order" onclick="closeMob()">Order Online</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#find-us" onclick="closeMob()">Find Us</a>
+  <a href="tel:+916383767186" onclick="closeMob()">📞 +91 63837 67186</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-bg-dots"></div>
+
+  <div class="hero-content fi">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      Artisan Bakery · Nungambakkam
+    </div>
+    <div class="hero-script">Baked with Love</div>
+    <h1 class="hero-title">
+      Chennai's most <span>beloved</span><br>little bakery
+    </h1>
+    <p class="hero-desc">
+      From pillowy Korean buns to cloud-soft bombolonis and slow-fermented babkas — every item is baked fresh, every single day.
+    </p>
+    <div class="hero-meta">
+      <div>
+        <div class="hero-stars">★★★★★</div>
+        <div class="hero-rating-label">4.7 on Google</div>
+        <div class="hero-rating-sub">960+ reviews</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-hours">
+        Open Daily
+        <span>11 AM – 11 PM</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-hours">
+        From ₹60
+        <span>Garlic Knots</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-cocoa">🍞 Explore Menu</a>
+      <a href="#order" class="btn btn-outline-cocoa">Order Online</a>
+    </div>
+  </div>
+
+  <div class="hero-visual fi fi-d2">
+    <div class="hero-img-stack">
+      <img class="hero-img-main"
+        src="https://lh3.googleusercontent.com/places/ANXAkqE7w-PPlctXXaPs-8cmBfmMSrCHHdE4NtGiaFCmwuJ1utKZclLAk0fHtAC6Tq5yqQx4qgEBAd5mh0QgI2aAj0iQWc86QS47b5g=s4800-w800-h600"
+        alt="The Madras Kneads display counter"
+        onerror="this.src='https://placehold.co/500x660/4E342E/F9F4E8?text=The+Madras+Kneads'"/>
+      <img class="hero-img-accent"
+        src="https://lh3.googleusercontent.com/places/ANXAkqGysFpndP_9qR5OSu52fKzLtV9euqmI9bCOKpQdyxw5Ww8BThYm89Q6RwPifHvhZhmhAjUSEVeE7Z3qNtA7neVCHpjx2BBXSuk=s4800-w800-h600"
+        alt="Korean buns"
+        onerror="this.src='https://placehold.co/200x200/D4AF37/4E342E?text=Buns'"/>
+      <div class="hero-pill hero-pill-1">
+        <span class="pill-icon">⭐</span>
+        <div>
+          <div class="pill-label">Google Rating</div>
+          <div class="pill-val">4.7 / 5</div>
+        </div>
+      </div>
+      <div class="hero-pill hero-pill-2">
+        <span class="pill-icon">🕐</span>
+        <div>
+          <div class="pill-label-w">Open Today</div>
+          <div class="pill-val-w">11 AM – 11 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-gallery fi">
+    <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPHEwp3RStQCb6g80SLlW5fJ5RoVpfsiA3n2MXANc6ZNHTQ0PBlz9I-RpQWu5bC2s9CcdcmfErW5eG_stpJOD2Lwka3dp3JiogAMrbTVMqhxrgxA_XogzluUwQBFF6jhXiR5F70y_1GQFuiwcE_UH1y=s4800-w800-h600"
+      alt="Bakery treats"
+      onerror="this.src='https://placehold.co/300x400/D4AF37/4E342E?text=Fresh+Bakes'"/>
+    <img src="https://lh3.googleusercontent.com/places/ANXAkqFhG6o1d1eG6q53pIKqSt0OEKPWZ7kHaxdogE4LLt2ciYYmnhzkUyk5vc6eEWcwXiFck4uzmBNOad0y81v8D1A9nEWAXxNff9s=s4800-w800-h600"
+      alt="Desserts"
+      onerror="this.src='https://placehold.co/300x400/FFDAB9/4E342E?text=Desserts'"/>
+    <div class="about-gallery-badge">✦ Baked Fresh Daily ✦</div>
+  </div>
+
+  <div class="about-text fi fi-d2">
+    <span class="eyebrow">Our Story</span>
+    <div class="sec-script">A little bakery</div>
+    <h2 class="sec-title">with a very big heart</h2>
+    <div class="divider-ornament"><span>✦</span></div>
+    <blockquote class="about-blockquote">
+      "From pastries to paninis — everything you need for a satisfied belly and soul."
+    </blockquote>
+    <p class="about-body">
+      Tucked beneath a neon sign in Nungambakkam, The Madras Kneads is Chennai's favourite grab-and-go artisan bakery. We blend Korean-inspired breads, Italian bombolonis, flaky croissants, and hearty paninis — all under one cosy little roof.
+    </p>
+    <p class="about-body" style="margin-top: -.75rem;">
+      Walk in, pick your favourite from the tempting display counter, and walk out with something warm in hand. That's the Madras Kneads way.
+    </p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">960+</div><div class="stat-label">Google Reviews</div></div>
+      <div class="stat"><div class="stat-num">4.7★</div><div class="stat-label">Rating</div></div>
+      <div class="stat"><div class="stat-num">7 Days</div><div class="stat-label">A Week</div></div>
+      <div class="stat"><div class="stat-num">₹60+</div><div class="stat-label">Starts From</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header fi">
+    <span class="eyebrow">What We Bake</span>
+    <div class="sec-script">Our Menu</div>
+    <h2 class="sec-title" style="color:var(--cream)">Artisanal Breads &amp; More</h2>
+    <div class="divider-ornament" style="justify-content:center; max-width:240px; margin:.75rem auto 1rem;"><span>✦</span></div>
+    <p class="sec-sub center">Everything baked fresh. Everything made with love.</p>
+  </div>
+
+  <div class="menu-filter-bar fi fi-d1">
+    <button class="mf-btn active" onclick="filterCat('all',this)">All</button>
+    <button class="mf-btn" onclick="filterCat('savoury',this)">🧄 Savoury Bakes</button>
+    <button class="mf-btn" onclick="filterCat('asian',this)">🥟 Asian Breads</button>
+    <button class="mf-btn" onclick="filterCat('panini',this)">🥪 Panini</button>
+    <button class="mf-btn" onclick="filterCat('sweet',this)">🥐 Sweet Breads</button>
+    <button class="mf-btn" onclick="filterCat('babka',this)">🍫 Babka</button>
+    <button class="mf-btn" onclick="filterCat('bombolini',this)">🍩 Bombolini</button>
+    <button class="mf-btn" onclick="filterCat('croissant',this)">🥐 Croissant</button>
+    <button class="mf-btn" onclick="filterCat('dessert',this)">🍨 Desserts</button>
+    <button class="mf-btn" onclick="filterCat('beverage',this)">☕ Beverages</button>
+  </div>
+
+  <div id="menuContainer" class="fi fi-d2"></div>
+</section>
+
+<!-- ORDER ONLINE -->
+<section id="order">
+  <span class="eyebrow" style="display:block; text-align:center;">Can't Make It In?</span>
+  <div class="sec-script" style="text-align:center;">Order Online</div>
+  <h2 class="sec-title" style="text-align:center;">Get it delivered to your door</h2>
+  <p class="sec-sub center">Fresh bakes, delivered to your doorstep via your favourite platform.</p>
+
+  <div class="platforms-wrap fi fi-d1">
+    <a class="platform-tile" href="https://www.zomato.com/chennai/the-madras-kneads-nungambakkam" target="_blank" rel="noopener">
+      <div class="p-icon">🍽️</div>
+      <div class="p-name">Zomato</div>
+      <div class="p-tag">Order delivery</div>
+    </a>
+    <a class="platform-tile" href="https://www.swiggy.com/city/chennai/the-madras-kneads-nungambakkam-rest1095533" target="_blank" rel="noopener">
+      <div class="p-icon">🛵</div>
+      <div class="p-name">Swiggy</div>
+      <div class="p-tag">Fast delivery</div>
+    </a>
+    <a class="platform-tile" href="https://maps.google.com/?cid=10303736562229404523" target="_blank" rel="noopener">
+      <div class="p-icon">📍</div>
+      <div class="p-name">Google Maps</div>
+      <div class="p-tag">Get directions</div>
+    </a>
+    <a class="platform-tile" href="https://instagram.com/themadraskneads" target="_blank" rel="noopener">
+      <div class="p-icon">📸</div>
+      <div class="p-name">Instagram</div>
+      <div class="p-tag">See latest drops</div>
+    </a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner fi">
+    <span class="eyebrow">What Customers Say</span>
+    <div class="sec-script">Loved by Chennai</div>
+    <h2 class="sec-title">Real reviews, real love 🧡</h2>
+    <p class="sec-sub center">Over 960 Google reviews and counting.</p>
+  </div>
+
+  <div class="marquee-outer" style="padding:.5rem 0 1rem;">
+    <div class="marquee-fade-l"></div>
+    <div class="marquee-fade-r"></div>
+    <div class="marquee-track" id="mTrack"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-toprow fi">
+    <div>
+      <span class="eyebrow">Fresh From The Counter</span>
+      <div class="sec-script">Our Creations</div>
+      <h2 class="sec-title">A feast for the eyes</h2>
+    </div>
+    <a href="https://instagram.com/themadraskneads" target="_blank" class="btn btn-outline-cocoa" style="font-size:.75rem; padding:.65rem 1.4rem; align-self:flex-end;">
+      📸 Follow on Instagram
+    </a>
+  </div>
+
+  <div class="gallery-mosaic fi fi-d1">
+    <div class="g-tile">
+      <img src="https://lh3.googleusercontent.com/places/ANXAkqE7w-PPlctXXaPs-8cmBfmMSrCHHdE4NtGiaFCmwuJ1utKZclLAk0fHtAC6Tq5yqQx4qgEBAd5mh0QgI2aAj0iQWc86QS47b5g=s4800-w800-h600"
+        alt="Display counter"
+        onerror="this.src='https://placehold.co/600x520/4E342E/F9F4E8?text=Display+Counter'"/>
+      <div class="g-overlay"><span class="g-label">The Counter</span></div>
+    </div>
+    <div class="g-tile">
+      <img src="https://lh3.googleusercontent.com/places/ANXAkqGysFpndP_9qR5OSu52fKzLtV9euqmI9bCOKpQdyxw5Ww8BThYm89Q6RwPifHvhZhmhAjUSEVeE7Z3qNtA7neVCHpjx2BBXSuk=s4800-w800-h600"
+        alt="Korean buns"
+        onerror="this.src='https://placehold.co/300x260/D4AF37/4E342E?text=Korean+Bun'"/>
+      <div class="g-overlay"><span class="g-label">Korean Bun</span></div>
+    </div>
+    <div class="g-tile">
+      <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPHEwp3RStQCb6g80SLlW5fJ5RoVpfsiA3n2MXANc6ZNHTQ0PBlz9I-RpQWu5bC2s9CcdcmfErW5eG_stpJOD2Lwka3dp3JiogAMrbTVMqhxrgxA_XogzluUwQBFF6jhXiR5F70y_1GQFuiwcE_UH1y=s4800-w800-h600"
+        alt="Baked goods"
+        onerror="this.src='https://placehold.co/300x260/FFDAB9/4E342E?text=Baked+Goods'"/>
+      <div class="g-overlay"><span class="g-label">Fresh Bakes</span></div>
+    </div>
+    <div class="g-tile">
+      <img src="https://lh3.googleusercontent.com/places/ANXAkqFhG6o1d1eG6q53pIKqSt0OEKPWZ7kHaxdogE4LLt2ciYYmnhzkUyk5vc6eEWcwXiFck4uzmBNOad0y81v8D1A9nEWAXxNff9s=s4800-w800-h600"
+        alt="Desserts"
+        onerror="this.src='https://placehold.co/300x260/FFF0F5/4E342E?text=Desserts'"/>
+      <div class="g-overlay"><span class="g-label">Desserts</span></div>
+    </div>
+    <div class="g-tile">
+      <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZO96jej_XSyoMxcm_LgAqjZgIj_ec8ZDOPoHJL94rly1EBqURhPYbItKM1IZzFmVA8NBK_Ma5SBB2RfBoksWDBB07Cv6UUzYMJ6jP5nCWVdHXwR1e3bCWFXL31IWuY47-nCoAszTXwO9Lmyw9ldb6YT9g=s4800-w800-h600"
+        alt="Garlic pull apart"
+        onerror="this.src='https://placehold.co/300x260/8B9E7A/FAF5ED?text=Pull+Apart'"/>
+      <div class="g-overlay"><span class="g-label">Garlic Pull Apart</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section id="find-us">
+  <div class="fi">
+    <span class="eyebrow">Visit Us</span>
+    <div class="sec-script">Come Say Hello</div>
+    <h2 class="sec-title" style="color:var(--cream)">Find The Madras Kneads</h2>
+
+    <div class="contact-list">
+      <div class="c-row">
+        <div class="c-icon-box">📍</div>
+        <div>
+          <div class="c-label">Address</div>
+          <div class="c-val">5th, 1/1, Lake Area<br>Nungambakkam, Chennai – 600034</div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon-box">📞</div>
+        <div>
+          <div class="c-label">Phone</div>
+          <div class="c-val"><a href="tel:+916383767186">+91 63837 67186</a></div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon-box">🕐</div>
+        <div>
+          <div class="c-label">Opening Hours</div>
+          <div class="c-val">
+            <div class="hours-table">
+              <div class="h-row"><span class="h-day">Monday – Sunday</span><span class="h-time">11:00 AM – 11:00 PM</span></div>
+            </div>
+            <span style="font-size:.78rem; color:var(--gold); display:inline-block; margin-top:.35rem;">🎉 Open all 7 days!</span>
+          </div>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon-box">📸</div>
+        <div>
+          <div class="c-label">Follow Us</div>
+          <div class="c-val"><a href="https://instagram.com/themadraskneads" target="_blank">@themadraskneads</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="find-actions">
+      <a href="https://maps.google.com/?cid=10303736562229404523" target="_blank" class="btn btn-gold">🗺️ Open in Maps</a>
+      <a href="tel:+916383767186" class="btn btn-ghost-white">📞 Call Now</a>
+    </div>
+  </div>
+
+  <div class="map-box fi fi-d2">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.44!2d80.23868!3d13.05449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52676de702affe%3A0x8efe3dcfd4e3636b!2sThe%20Madras%20Kneads!5e0!3m2!1sen!2sin!4v1"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="The Madras Kneads location">
+    </iframe>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <span class="eyebrow" style="color:rgba(212,175,55,.8); display:block; text-align:center;">Don't Wait</span>
+  <div class="sec-script" style="text-align:center;">Come grab something warm</div>
+  <h2 class="sec-title" style="text-align:center;">Today 🍞</h2>
+  <p class="sec-sub center">Open every day from 11 AM to 11 PM. Walk in or order online.</p>
+  <div class="cta-actions">
+    <a href="tel:+916383767186" class="btn btn-white">📞 Call Now</a>
+    <a href="https://www.zomato.com/chennai/the-madras-kneads-nungambakkam" target="_blank" class="btn btn-ghost-white">Order on Zomato ↗</a>
+    <a href="https://www.swiggy.com/city/chennai/the-madras-kneads-nungambakkam-rest1095533" target="_blank" class="btn btn-gold">Order on Swiggy ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-brand-logo">
+      <img src="https://lh3.googleusercontent.com/X5NOa32Htb_yVjBg-gfFM1N-s9ic7pUnrBAd0Fn_XVCc7qoSlcPqrM4OFsr7CfCdpDq3q1IuU7vS-Ma2IJ2uetk0akg=w256-rw"
+        alt="Logo" onerror="this.src='https://placehold.co/42x42/D4AF37/4E342E?text=MK'"/>
+      <span class="f-brand-script">The Madras Kneads</span>
+    </div>
+    <p class="f-tagline">From pastries to paninis — we're bringing you all that you need for a satisfied belly and soul.</p>
+    <div class="f-socials">
+      <a href="https://instagram.com/themadraskneads" target="_blank" class="f-social" title="Instagram">📸</a>
+      <a href="https://www.zomato.com/chennai/the-madras-kneads-nungambakkam" target="_blank" class="f-social" title="Zomato">🍽️</a>
+      <a href="https://www.swiggy.com/city/chennai/the-madras-kneads-nungambakkam-rest1095533" target="_blank" class="f-social" title="Swiggy">🛵</a>
+      <a href="tel:+916383767186" class="f-social" title="Call">📞</a>
+    </div>
+  </div>
+  <div class="f-col">
+    <h5>Navigate</h5>
+    <ul class="f-links">
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#menu">Full Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#find-us">Find Us</a></li>
+    </ul>
+  </div>
+  <div class="f-col">
+    <h5>Order Online</h5>
+    <ul class="f-links">
+      <li><a href="https://www.zomato.com/chennai/the-madras-kneads-nungambakkam" target="_blank">Zomato</a></li>
+      <li><a href="https://www.swiggy.com/city/chennai/the-madras-kneads-nungambakkam-rest1095533" target="_blank">Swiggy</a></li>
+      <li><a href="https://instagram.com/themadraskneads" target="_blank">Instagram</a></li>
+      <li><a href="https://maps.google.com/?cid=10303736562229404523" target="_blank">Google Maps</a></li>
+    </ul>
+  </div>
+  <div class="f-col">
+    <h5>Contact</h5>
+    <ul class="f-links">
+      <li><a href="tel:+916383767186">+91 63837 67186</a></li>
+      <li><a>5th, 1/1, Lake Area</a></li>
+      <li><a>Nungambakkam, Chennai</a></li>
+      <li><a>600034</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-base">
+  <span>© 2025 The Madras Kneads. All rights reserved.</span>
+  <span>Made with 🤍 for Chennai's favourite bakery</span>
+</div>
+
+<!-- ── JAVASCRIPT ── -->
+<script>
+// ── MENU DATA (from uploaded menu image) ──
+const MENU = [
+  // SAVOURY BAKES
+  { cat: 'savoury', catLabel: 'Savoury Bakes', icon: '🧄', name: 'Garlic Knots', price: '₹60', type: 'v' },
+  { cat: 'savoury', catLabel: 'Savoury Bakes', icon: '🧄', name: 'Garlic Pull Apart', note: 'Set of 4', price: '₹240', type: 'v' },
+  { cat: 'savoury', catLabel: 'Savoury Bakes', icon: '🧄', name: 'Pesto Cheese Bomb', price: '₹120', type: 'v' },
+  { cat: 'savoury', catLabel: 'Savoury Bakes', icon: '🧄', name: 'Paneer Slider', price: '₹85', type: 'v' },
+  { cat: 'savoury', catLabel: 'Savoury Bakes', icon: '🧄', name: 'Chicken Slider', price: '₹85', type: 'nv' },
+  // ASIAN BREADS
+  { cat: 'asian', catLabel: 'Asian Breads', icon: '🥟', name: 'Korean Bun', price: '₹140', type: 'nv' },
+  { cat: 'asian', catLabel: 'Asian Breads', icon: '🥟', name: 'Paneer Bao', price: '₹140', type: 'v' },
+  { cat: 'asian', catLabel: 'Asian Breads', icon: '🥟', name: 'Chicken Little', price: '₹100', type: 'nv' },
+  { cat: 'asian', catLabel: 'Asian Breads', icon: '🥟', name: 'Chicken Bao', price: '₹140', type: 'nv' },
+  { cat: 'asian', catLabel: 'Asian Breads', icon: '🥟', name: 'Asian Hotdog Bread', price: '₹60', type: 'nv' },
+  // PANINI
+  { cat: 'panini', catLabel: 'Panini', icon: '🥪', name: 'Paneer Tikka Melt', price: '₹170', type: 'v' },
+  { cat: 'panini', catLabel: 'Panini', icon: '🥪', name: 'Spinach N Corn', price: '₹170', type: 'v' },
+  { cat: 'panini', catLabel: 'Panini', icon: '🥪', name: 'Shroom Cheese', price: '₹170', type: 'v' },
+  { cat: 'panini', catLabel: 'Panini', icon: '🥪', name: 'The Mediterranean', price: '₹190', type: 'v' },
+  { cat: 'panini', catLabel: 'Panini', icon: '🥪', name: 'Philly Cheese Steak Panini', price: '₹190', type: 'nv' },
+  { cat: 'panini', catLabel: 'Panini', icon: '🥪', name: 'Chicken Tikka Melt', price: '₹190', type: 'nv' },
+  { cat: 'panini', catLabel: 'Panini', icon: '🥪', name: 'Creamy Tuna', price: '₹200', type: 'nv' },
+  // SWEET ENRICHED BREADS
+  { cat: 'sweet', catLabel: 'Sweet Enriched Breads', icon: '🥐', name: 'Cinnamon Rolls', note: 'Set of 2', price: '₹180', type: 'sw' },
+  { cat: 'sweet', catLabel: 'Sweet Enriched Breads', icon: '🥐', name: 'Choc-Orange Brioche', price: '₹90', type: 'sw' },
+  { cat: 'sweet', catLabel: 'Sweet Enriched Breads', icon: '🥐', name: 'Mexican Coffee Buns', note: 'Set of 6 mini or 3 large · +₹20 topping', price: '₹500', type: 'sw' },
+  // BABKA
+  { cat: 'babka', catLabel: 'Babka', icon: '🍫', name: 'Nutella Babka', price: '₹120', type: 'sw' },
+  { cat: 'babka', catLabel: 'Babka', icon: '🍫', name: 'Lotus Babka', price: '₹140', type: 'sw' },
+  { cat: 'babka', catLabel: 'Babka', icon: '🍫', name: 'Chilli Cheese Babka', price: '₹140', type: 'v' },
+  { cat: 'babka', catLabel: 'Babka', icon: '🍫', name: 'Pistachio Rosette', price: '₹150', type: 'sw' },
+  // BOMBOLINI
+  { cat: 'bombolini', catLabel: 'Bombolini', icon: '🍩', name: 'Nutella Bombolini', price: '₹130', type: 'sw' },
+  { cat: 'bombolini', catLabel: 'Bombolini', icon: '🍩', name: 'Vanilla Bombolini', price: '₹120', type: 'sw' },
+  { cat: 'bombolini', catLabel: 'Bombolini', icon: '🍩', name: 'Mango Bombolini', price: '₹120', type: 'sw' },
+  { cat: 'bombolini', catLabel: 'Bombolini', icon: '🍩', name: 'Lemon Crème', price: '₹120', type: 'sw' },
+  { cat: 'bombolini', catLabel: 'Bombolini', icon: '🍩', name: 'Vanilla Custard Bombolini', price: '₹120', type: 'sw' },
+  { cat: 'bombolini', catLabel: 'Bombolini', icon: '🍩', name: 'Mango Custard Bombolini', price: '₹120', type: 'sw' },
+  // CROISSANT
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'The OG Butter Croissant', price: '₹170', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Strawssant', seasonal: true, price: '₹190', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Mango Croissant', seasonal: true, price: '₹190', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Rich Chocolate Croissant', price: '₹190', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Pain Au Chocolat', price: '₹190', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Lotus Crunchy Cruffin', price: '₹140', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Cookies & Cream Cruffin', price: '₹140', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Very Berry Cruffin', seasonal: true, price: '₹140', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Best CHEESEEE Cruffin', price: '₹140', type: 'v' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Mango Coconut Swirls', seasonal: true, price: '₹180', type: 'sw' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Cheesy Peri Peri Swirls', price: '₹180', type: 'v' },
+  // CROISSANT SANDWICH
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Caprese Croissant Sandwich', price: '₹210', type: 'v' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Hot Salami & Cheese Croissant Sandwich', price: '₹210', type: 'nv' },
+  { cat: 'croissant', catLabel: 'Croissant', icon: '🥐', name: 'Spicy Meat Honey Mustard Cheese Croissant Sandwich', price: '₹210', type: 'nv' },
+  // DESSERTS
+  { cat: 'dessert', catLabel: 'Desserts', icon: '🍨', name: 'Singapore Ice Cream Sandwich', price: '₹150', type: 'sw' },
+  { cat: 'dessert', catLabel: 'Desserts', icon: '🍨', name: 'Gooey Batter Underbaked (with Ice Cream)', price: '₹190', type: 'sw' },
+  { cat: 'dessert', catLabel: 'Desserts', icon: '🍨', name: 'Gooey Batter Underbaked (without Ice Cream)', price: '₹150', type: 'sw' },
+  // BEVERAGES
+  { cat: 'beverage', catLabel: 'Beverages', icon: '☕', name: 'Hazelnut Cold Coffee', note: 'Cold', price: '₹150', type: 'bev' },
+  { cat: 'beverage', catLabel: 'Beverages', icon: '☕', name: 'Caramel Latte', note: 'Hot', price: '₹120', type: 'bev' },
+];
+
+function dotClass(t) {
+  return t === 'v' ? 'dot-v' : t === 'nv' ? 'dot-nv' : t === 'bev' ? 'dot-bev' : 'dot-sw';
+}
+
+function renderMenu(filter) {
+  const container = document.getElementById('menuContainer');
+  // Group items
+  const filtered = filter === 'all' ? MENU : MENU.filter(i => i.cat === filter);
+  const groups = {};
+  filtered.forEach(item => {
+    if (!groups[item.catLabel]) groups[item.catLabel] = { icon: item.icon, items: [] };
+    groups[item.catLabel].items.push(item);
+  });
+
+  container.innerHTML = Object.entries(groups).map(([catName, g]) => `
+    <div class="menu-category">
+      <div class="menu-cat-header">
+        <span class="menu-cat-icon">${g.icon}</span>
+        <span class="menu-cat-name">${catName}</span>
+        <div class="menu-cat-line"></div>
+      </div>
+      <div class="menu-items-grid">
+        ${g.items.map(item => `
+          <div class="menu-item">
+            <div class="item-dot ${dotClass(item.type)}"></div>
+            <div class="item-info">
+              <div class="item-name">
+                ${item.name}
+                ${item.seasonal ? '<span class="item-seasonal">Seasonal</span>' : ''}
+              </div>
+              ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+            </div>
+            <div class="item-price">${item.price}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.mf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+renderMenu('all');
+
+// ── REVIEWS DATA ──
+const REVIEWS = [
+  { name: 'Priya S.', stars: 5, text: 'The Korean Garlic Cheese Bun is absolutely worth the hype — soft, fluffy, and full of flavour. One of Chennai\'s hidden gems!', src: 'Google Review' },
+  { name: 'Arjun M.', stars: 5, text: 'Visited twice now. The Nutella Bomboloni is divine and everything\'s baked so fresh. Love this little place!', src: 'Google Review' },
+  { name: 'Shreya K.', stars: 5, text: 'Super cute grab-and-go bakery. The Korean bun was really good — soft, buttery, garlicky. Definitely coming back for the babka!', src: 'Google Review' },
+  { name: 'Ravi T.', stars: 4, text: 'Good quality food, unique items to try. The Garlic Pull Apart and Chicken Bao were my favourites. Highly recommend.', src: 'Google Review' },
+  { name: 'Meera D.', stars: 5, text: 'The display case is SO tempting. Got the Philly Cheese Chicken Panini and it was amazing. Staff super friendly!', src: 'Zomato Review' },
+  { name: 'Karthik R.', stars: 5, text: 'Not your typical bakery. The ice cream sandwich is unlike anything else in Chennai. Came for one thing, left with five!', src: 'Google Review' },
+  { name: 'Ananya P.', stars: 5, text: 'First time here — loved every bite. The bombolonis melt in your mouth. Will definitely be back for the Pain Au Chocolat!', src: 'Google Review' },
+  { name: 'Vijay L.', stars: 4, text: 'Prices are reasonable and everything is so fresh. Great spot in Nungambakkam. The cinnamon rolls were perfect!', src: 'Zomato Review' },
+  { name: 'Nithya R.', stars: 5, text: 'The Pistachio Rosette is heavenly. Such a cute little bakery with big flavours. Definitely one of my go-to spots now.', src: 'Google Review' },
+  { name: 'Surya V.', stars: 5, text: 'Tried the Strawssant and it was absolutely beautiful. The seasonal items here are worth rushing for before they\'re gone!', src: 'Google Review' },
+];
+
+function buildReviews() {
+  const track = document.getElementById('mTrack');
+  const all = [...REVIEWS, ...REVIEWS]; // duplicate for seamless loop
+  track.innerHTML = all.map(r => `
+    <div class="r-card">
+      <div class="r-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+      <p class="r-text">"${r.text}"</p>
+      <div class="r-author">
+        <div class="r-avatar">${r.name[0]}</div>
+        <div>
+          <div class="r-name">${r.name}</div>
+          <div class="r-src">${r.src}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+buildReviews();
+
+// ── FADE-IN OBSERVER ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.10 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── HAMBURGER ──
+document.getElementById('ham').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+function closeMob() { document.getElementById('mobileNav').classList.remove('open'); }
+</script>
+</body>
+</html>
